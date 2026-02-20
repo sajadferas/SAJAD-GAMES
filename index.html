@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="upgrade-insecure-requests" content="on">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>متجر سجاد الإلكتروني - أفضل المنتجات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="logo.svg" alt="متجر سجاد">
+                <span class="logo-text">متجر سجاد</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="ابحث عن منتج..." id="searchInput">
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="container">
+        <div class="hero">
+            <h1>مرحباً بك في متجر سجاد للألعاب</h1>
+            <p>اكتشف أحدث الألعاب والأجهزة بأسعار مميزة</p>
+            <button onclick="scrollToProducts()">تسوق الآن</button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+            <button class="filter-btn" onclick="filterProducts('action')">أكشن ومغامرات</button>
+            <button class="filter-btn" onclick="filterProducts('rpg')">RPG</button>
+            <button class="filter-btn" onclick="filterProducts('strategy')">استراتيجية</button>
+            <button class="filter-btn" onclick="filterProducts('consoles')">أجهزة</button>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="container" id="productsSection">
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+            <h2>سلة التسوق</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                عدد الألعاب: <span id="totalPrice">0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">إتمام الشراء</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن المتجر</h3>
+                <p>متجر متخصص في بيع أفضل الألعاب والأجهزة الحديثة بجودة عالية وأسعار منافسة.</p>
+            </div>
+            <div class="footer-section">
+                <h3>الخدمات</h3>
+                <a href="#">توصيل سريع</a>
+                <a href="#">ضمان المنتجات</a>
+                <a href="#">دعم العملاء 24/7</a>
+                <a href="#">سياسة الاسترجاع</a>
+            </div>
+            <div class="footer-section">
+                <h3>المتابعة</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">WhatsApp</a>
+            </div>
+            <div class="footer-section">
+                <h3>التواصل</h3>
+                <p>📞 +964 78 123 4567</p>
+                <p>📧 games@store.iq</p>
+                <p>� sajadferas56@gmail.com</p>
+                <p>�📍 بغداد، العراق</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 متجر سجاد - جميع الحقوق محفوظة | تصميم احترافي</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample Products
+        const products = [
+            {
+                id: 1,
+                name: 'Elden Ring',
+                description: 'لعبة مغامرات ورعب عالمية من Bandai Namco',
+                icon: '⚔️',
+                category: 'action'
+            },
+            {
+                id: 2,
+                name: 'Dark Souls III',
+                description: 'لعبة أكشن مظلمة وصعبة من FromSoftware',
+                icon: '🗡️',
+                category: 'action'
+            },
+            {
+                id: 3,
+                name: 'Bloodborne',
+                description: 'لعبة أكشن من نوع souls-like حصرية',
+                icon: '🩸',
+                category: 'action'
+            },
+            {
+                id: 4,
+                name: 'The Witcher 3',
+                description: 'لعبة مغامرات بعالم مفتوح ضخم',
+                icon: '🧙',
+                category: 'action'
+            },
+            {
+                id: 5,
+                name: 'Cyberpunk 2077',
+                description: 'لعبة خيال علمي بعالم مستقبلي',
+                icon: '🤖',
+                category: 'action'
+            },
+            {
+                id: 6,
+                name: 'The Elder Scrolls V: Skyrim',
+                description: 'لعبة RPG عالم مفتوح ملحمية',
+                icon: '🐉',
+                category: 'rpg'
+            },
+            {
+                id: 7,
+                name: 'Baldur\'s Gate 3',
+                description: 'لعبة RPG تقمص أدوار عميقة مع قرارات متعددة',
+                icon: '📖',
+                category: 'rpg'
+            },
+            {
+                id: 8,
+                name: 'Final Fantasy XVI',
+                description: 'لعبة RPG يابانية درامية مع قتال مكثف',
+                icon: '✨',
+                category: 'rpg'
+            },
+            {
+                id: 9,
+                name: 'Dragon\'s Dogma 2',
+                description: 'لعبة أكشن RPG بأسلوب ياباني فريد',
+                icon: '🐲',
+                category: 'rpg'
+            },
+            {
+                id: 10,
+                name: 'Civilization VI',
+                description: 'لعبة استراتيجية تاريخية لبناء الحضارات',
+                icon: '🏰',
+                category: 'strategy'
+            },
+            {
+                id: 11,
+                name: 'Total War: Warhammer III',
+                description: 'لعبة استراتيجية حربية مع معارك فانتازيا',
+                icon: '⚡',
+                category: 'strategy'
+            },
+            {
+                id: 12,
+                name: 'Starcraft II',
+                description: 'لعبة استراتيجية فضائية تنافسية',
+                icon: '🚀',
+                category: 'strategy'
+            },
+            {
+                id: 13,
+                name: 'PlayStation 5',
+                description: 'جهاز ألعاب بلايستيشن الجيل الخامس',
+                icon: '📱',
+                category: 'consoles'
+            },
+            {
+                id: 14,
+                name: 'Xbox Series X',
+                description: 'جهاز ألعاب إكس بوكس أقوى جيل',
+                icon: '🎮',
+                category: 'consoles'
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Display Products
+        function displayProducts(productsToShow = products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            productsToShow.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">${product.icon}</div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-footer">
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">أضف للسلة</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Products
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (category === 'all') {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                displayProducts(filtered);
+            }
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Update Cart Display
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            const cartItemsDiv = document.getElementById('cartItems');
+            const totalPriceSpan = document.getElementById('totalPrice');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-cart">سلة التسوق فارغة</div>';
+                totalPriceSpan.textContent = '0';
+                return;
+            }
+
+            cartItemsDiv.innerHTML = cart.map(item => {
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">حذف</button>
+                    </div>
+                `;
+            }).join('');
+
+            totalPriceSpan.textContent = totalItems;
+        }
+
+        // Toggle Cart Modal
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+        }
+
+        // Close Modal when clicking outside
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleCart();
+            }
+        });
+
+        // Search Products
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = products.filter(p => 
+                p.name.includes(searchTerm) || 
+                p.description.includes(searchTerm)
+            );
+            displayProducts(filtered);
+        });
+
+        // Scroll to Products
+        function scrollToProducts() {
+            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('السلة فارغة');
+                return;
+            }
+            const gameCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            alert(`شكراً لك! تم استقبال طلبك ب ${gameCount} لعبة`);
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        // Initialize
+        displayProducts();
+        updateCart();
+    </script>
+</body>
+</html>
